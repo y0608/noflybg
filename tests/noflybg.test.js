@@ -68,7 +68,7 @@ test("does not flag what is normal for a military site", () => {
 test("replaces personal contacts with notes", () => {
   const clean = (contact) => withoutContacts({ zoneAuthority: [{ name: "СВ.", contactName: "Иван Примеров", ...contact }] }).zoneAuthority[0];
   const authority = clean({ email: "primer@abv.bg", phone: "+359 888 000 000" });
-  assert.deepEqual(authority, { name: "СВ.", contactNotes: ["email", "freemail", "phone", "mobile", "plus"] });
+  assert.deepEqual(authority, { name: "СВ.", contactNotes: ["email", "freemail", "phone", "mobile"] });
   assert.deepEqual(clean({ email: "uas@caa.bg", phone: "00359 2 937 1096" }).contactNotes, []);
   assert.ok(clean({ email: "", phone: "00000" }).contactNotes.includes("email"));
   assert.ok(clean({ email: "", phone: "888 000000/00000" }).contactNotes.includes("malformed"));

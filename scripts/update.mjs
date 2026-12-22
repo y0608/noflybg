@@ -1,5 +1,6 @@
 // Downloads the current zones from the DG CAA portal. Run with: node scripts/update.mjs
 import { readFileSync, writeFileSync } from "node:fs";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { withoutContacts } from "../js/contacts.js";
 import { parseDataset } from "../js/ed269.js";
 
@@ -7,6 +8,7 @@ import { parseDataset } from "../js/ed269.js";
 const SOURCE = "https://uas.caa.bg/api/common/GvaMap/ExportZonesJson";
 const data = (name) => new URL(`../data/${encodeURIComponent(name)}`, import.meta.url);
 
+setDefaultAutoSelectFamilyAttemptTimeout(5000); // The default 250 ms per address fails on a slow connection.
 const response = await fetch(SOURCE, { headers: { "User-Agent": "noflybg-updater" }, signal: AbortSignal.timeout(60_000) });
 if (!response.ok) throw new Error(`${SOURCE} returned ${response.status}`);
 const json = await response.json();

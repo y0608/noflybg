@@ -10,7 +10,6 @@ export const CONTACT_NOTES = {
   freemail: { label: "Имейлът е в безплатна поща (abv, gmail и др.)", test: ({ email }) => FREE_MAIL.test(email) },
   phone: { label: "Телефонът не е 02 937 1096", test: ({ phone }) => digits(phone) !== "35929371096" },
   mobile: { label: "Телефонът е мобилен", test: ({ phone }) => MOBILE.test(phone) },
-  plus: { label: "Телефонът започва с +359, а не с обичайното 00359", test: ({ phone }) => phone.startsWith("+359") },
   malformed: { label: "Телефонът е непълен: липсва код или водеща нула", test: ({ phone }) => !/^[0+]/.test(phone) },
 };
 

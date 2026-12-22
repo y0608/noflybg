@@ -19,7 +19,7 @@ To update the zones, run `scripts/update-and-publish.sh`. It downloads the curre
 
 `data/latest.json` names the file the site loads and the date of the last check, which the site shows. Older files stay in `data/` for the compare tab. If a download fails or the format changes, the script stops and the live site stays as it was.
 
-All paths are relative, so the site works under `/noflybg/` and on a custom domain.
+The site is served at https://noflybg.yivanov.com (a CNAME to `y0608.github.io`, set in the repository's Pages settings). All paths are relative, so it also works under a subpath.
 
 ## Code
 
