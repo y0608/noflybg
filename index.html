@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoFlyBG: карта и аномалии на дрон зоните в България</title>
+  <meta name="description" content="Географските зони за дронове на ГД ГВА върху карта и сателитна снимка: какво важи в дадена точка, до каква височина и кои зони са необичайни.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23fff' stroke='%23c8201e' stroke-width='5'/><path d='M8 24 24 8' stroke='%23c8201e' stroke-width='5'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Condensed:wght@400;600;800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="app">
+  <aside class="sidebar">
+    <header class="masthead">
+      <h1>NoFlyBG</h1>
+      <p id="dataset" role="status">Зареждане на зоните…</p>
+      <label class="button">Зареди друг файл<input type="file" id="file" accept=".json,application/json" hidden></label>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Изглед">
+      <button role="tab" id="tab-map" data-view="map" aria-controls="panel" aria-selected="true">Зони</button>
+      <button role="tab" id="tab-anomalies" data-view="anomalies" aria-controls="panel" aria-selected="false">Аномалии</button>
+      <button role="tab" id="tab-diff" data-view="diff" aria-controls="panel" aria-selected="false">Сравнение</button>
+    </div>
+    <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-map"></div>
+    <footer>
+      <p>Неофициален инструмент. Данни: <a href="https://uas.caa.bg/" target="_blank" rel="noopener">ГД ГВА</a>. Провери там преди полет.</p>
+      <a href="donations/">Подкрепи проекта</a>
+    </footer>
+  </aside>
+  <main id="map" aria-label="Карта на зоните"></main>
+  <section class="drawer" id="drawer" aria-label="Подробности" hidden></section>
+  <div class="dropzone" id="dropzone" hidden><p></p></div>
+</body>
+</html>
