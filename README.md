@@ -41,3 +41,9 @@ The site is served at https://noflybg.yivanov.com (a CNAME to `y0608.github.io`,
 - Most "code" names are families: `HAIL` (262), `MIL` (236), `NEK` (51). What a code stands for is a guess (`CODE_HINTS`), and the UI says so.
 - KAIS (the cadastre portal) has no coordinate URL. The button copies the coordinates instead.
 - External services: OpenStreetMap tiles, Esri World Imagery, Google Fonts, unpkg (Leaflet), Nominatim (address) and Photon (landmarks). The last two are only called when the user asks.
+
+## License
+
+You can use, change and share the code, but not make money off of it: [PolyForm Noncommercial 1.0.0](LICENSE.md).
+
+The zone data in `data/` comes from the DG CAA and is not covered by this license.
