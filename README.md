@@ -44,6 +44,6 @@ The site is served at https://noflybg.yivanov.com (a CNAME to `y0608.github.io`,
 
 ## License
 
-You can use, change and share the code, but not make money off of it: [PolyForm Noncommercial 1.0.0](LICENSE.md).
+Copyright 2026 Yoan Ivanov (https://yivanov.com). The code is open source under the [GNU AGPL 3.0](LICENSE): you can use, change and share it, and if you distribute a changed version or let others use one over a network, you must share its source under the same license.
 
 The zone data in `data/` comes from the DG CAA and is not covered by this license.
